@@ -154,8 +154,9 @@ const method = req.method;
       return json(res, 501, { error: "The SQLite SQL console is disabled in the hosted version. Use Supabase SQL Editor for read-only SQL queries." });
     }
     return json(res, 404, { error: "Route not found" });
-  } catch (error) {
+    } catch (error) {
     console.error("CivicFix API error:", error);
-    return json(res, 500, { error: error.message || "Internal server error" });
+    return json(res, 500, { error: error.message || "Internal server er>
   }
+
 };
