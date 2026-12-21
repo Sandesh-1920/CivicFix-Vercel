@@ -31,8 +31,22 @@ const json = (res, status, data) => res.status(status).json(data);
 
 module.exports = async function handler(req, res) {
   try {
-    const path = (req.query.path || []).join("/");
-    const method = req.method;
+    const rawPath = req.query?.path;
+
+let path = Array.isArray(rawPath)
+  ? rawPath.join("/")
+  : typeof rawPath === "string"
+    ? rawPath
+    : "";
+
+if (!path) {
+  const pathname = new URL(req.url, "https://vercel.local").pathname;
+  path = pathname.replace(/^\/api\/?/, "");
+}
+
+path = path.replace(/^\/+|\/+$/g, "");
+
+const method = req.method;
 
     if (method === "GET" && path === "health") {
       const tables = {};
